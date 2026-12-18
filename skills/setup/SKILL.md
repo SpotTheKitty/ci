@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up Vercel CI for a GitHub or Entire repository. Use when asked to set up, onboard, enable, or add Vercel CI; choose Vercel CI tasks; add Turborepo through `vercel/turborepo@add` when needed; or upgrade Turborepo for Vercel CI.
+description: Set up Vercel CI for a GitHub, Entire, or Cursor Origin repository. Use when asked to set up, onboard, enable, or add Vercel CI; choose Vercel CI tasks; add Turborepo through `vercel/turborepo@add` when needed; or upgrade Turborepo for Vercel CI.
 ---
 
 # Vercel CI Setup
@@ -11,17 +11,17 @@ The [Vercel CI documentation](https://vercel.com/docs/ci) is the source of truth
 
 ## Steps
 
-1. Find the repository and its Vercel project. Detect the repository provider from the git remote or, when running from a Vercel-linked project, the project's `link.type`. Supported providers are `github` and `entire`. If the provider is unsupported or cannot be identified, stop and explain why. Do not stop because the repository does not use Turborepo; add it in step 4 only when the repository is eligible and the Turborepo addition can be validated safely. If safe addition conditions are not met, stop and explain the blocker. If the user asks for separate review, create a Turborepo-only pull request first and tell the user to rerun setup after it merges.
+1. Find the repository and its Vercel project. Detect the repository provider from the git remote or, when running from a Vercel-linked project, the project's `link.type`. Supported providers are `github`, `entire`, and `cursor-origin`. If the provider is unsupported or cannot be identified, stop and explain why. Do not stop because the repository does not use Turborepo; add it in step 4 only when the repository is eligible and the Turborepo addition can be validated safely. If safe addition conditions are not met, stop and explain the blocker. If the user asks for separate review, create a Turborepo-only pull request first and tell the user to rerun setup after it merges.
 2. If a setup pull request from an earlier run is still open, report it instead of opening another.
 3. Choose tasks, as described below.
 4. Make the change: if the repository does not use Turborepo yet, follow `vercel/turborepo@add` in setup-owned same-PR mode to add the minimal Turborepo configuration. Upgrade Turborepo if it is below the documented minimum, opt the chosen tasks in to Vercel CI while keeping existing task properties and comments, and run them.
-5. Enable Vercel CI for the detected provider, then publish the branch and open one pull request titled "Set up Vercel CI".
+5. Enable Vercel CI for the detected provider, then publish the branch and open one pull request titled "Set up Vercel CI" with whatever the provider supports, such as `gh` on GitHub or Cursor Origin's pull request flow. If you can't open it, report the pushed branch and how to open the pull request.
 6. Report the pull request, the provider and repository settings identity, the tasks you enabled, the tasks you left out and why, any Turborepo addition or upgrade included in the setup pull request, and the Vercel CI run once it appears.
 
 ## Provider detection
 
 - Use the Vercel project link when available, mapping `github-limited` to `github`.
-- If there is no project link, infer the provider and owner/repo from the git remote. Supported remotes are GitHub URLs and Entire URLs such as `entire://<region>.entire.io/et/<owner>/<repo>`.
+- If there is no project link, infer the provider and owner/repo from the git remote. Supported remotes are GitHub URLs, Entire URLs such as `entire://<region>.entire.io/et/<owner>/<repo>`, and Cursor Origin URLs such as `https://origin.cursor.com/git/<owner>/<repo>`.
 - If the project link and local git remote identify different repositories, stop and report both instead of enabling the wrong repository.
 
 ## Choosing tasks

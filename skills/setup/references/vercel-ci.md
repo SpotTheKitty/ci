@@ -6,7 +6,7 @@ If the documentation is unavailable, say so in the pull request and use these: T
 
 ## Repository settings
 
-Repository settings are addressed by `provider`, `organizationId`, and `repository`. Use `provider=github` for GitHub and `provider=entire` for Entire. The repository is enabled when `ciEnabledAt` is present.
+Repository settings are addressed by `provider`, `organizationId`, and `repository`. Use `provider=github` for GitHub, `provider=entire` for Entire, and `provider=cursor-origin` for Cursor Origin. The repository is enabled when `ciEnabledAt` is present.
 
 Read the settings:
 
